@@ -1,28 +1,28 @@
-NDRBehaviourNexus
+# NDRBehaviourNexus
 
-NDRBehaviourNexus is an AI behavior design tool built in Unity that allows you to create and manage complex state machine diagrams for game characters and other AI entities. The tool provides an intuitive interface for creating and editing states, transitions, and actions, and supports multiple layers for organizing and visualizing your AI behavior.
+A Unity tool for designing game AI with state machine diagrams. Organize behavior into states, actions and transitions, then use layers to separate related decisions. Behavior designs use Unity ScriptableObjects.
 
-Features
-Create and manage complex state machine diagrams for game AI
-Intuitive interface for creating and editing states, transitions, and actions
-Multiple layers for organizing and visualizing your AI behavior
-Built-in debugging tools and event triggers
-Highly customizable and extensible
-Uses ScriptableObjects for easy serialization and sharing of behavior designs
-Installation
-To install NDRBehaviourNexus, simply clone the repository and import it into your Unity project. The tool is designed to be easy to use and requires no additional setup or configuration.
+## Start with a guard
 
-Usage
-To use NDRBehaviourNexus, simply open the tool and begin creating your state machine diagram. The tool provides a range of features and options for customizing and refining your AI behavior, and includes extensive documentation and support to help you get started.
+Try sketching this small example before building a larger graph. The labels below describe a design exercise.
 
-License
-NDRBehaviourNexus is available under the MIT license, which allows for free use, modification, and distribution of the tool. For more information, see the LICENSE file.
+| Current state | Condition | Next state | Action on entry |
+| --- | --- | --- | --- |
+| Patrol | Target spotted | Pursue | Move toward target |
+| Pursue | Target lost | Search | Visit last known position |
+| Search | Target spotted | Pursue | Resume tracking |
+| Search | Timeout | Patrol | Return to route |
 
-Contributing
-NDRBehaviourNexus is an open-source project, and contributions are always welcome. If you have ideas for new features, bug fixes, or other improvements, please submit a pull request or open an issue on the project's GitHub page.
+Trace the sequence **spotted → lost → spotted**. The guard should finish in Pursue. Then consider what happens if the timeout and reacquisition occur in the same update. Decide which transition should win before adding more states.
 
-Credits
-NDRBehaviourNexus was developed by [Nader Naderi] and is maintained by [Nader Naderi] and other contributors. The project is released under the MIT license and is available on GitHub at [https://github.com/nader-naderi/NDRBehaviourNexus].
+## Open the project
 
-Contact
-If you have any questions, comments, or feedback about NDRBehaviourNexus, please feel free to contact us at [2200stellaris@gmail.com].
+1. Clone the repository and add its root folder in Unity Hub.
+2. Use Unity **2020.3.47f1**, the version recorded in [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt).
+3. Let Unity import the assets. Explore the state machine editor, event triggers and debugging tools.
+
+## Contributing
+
+Issues and pull requests are welcome. For editor bugs, include the Unity version, the smallest graph that reproduces the problem, the event sequence and the expected and observed states.
+
+Developed by [Nader Naderi](https://github.com/nader-naderi) with contributions welcome from the community. [Contact](mailto:2200stellaris@gmail.com) · [MIT license](LICENSE)
