@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace NDRBT
@@ -13,7 +14,7 @@ namespace NDRBT
     {
         protected ENodeState state;
         public Node Parent { get; set; }
-        protected List<Node> children;
+        protected List<Node> children = new List<Node>();
 
         public Dictionary<string, object> dataContext
          = new Dictionary<string, object>();
@@ -25,13 +26,18 @@ namespace NDRBT
 
         public Node(List<Node> children)
         {
+            if (children == null) throw new ArgumentNullException(nameof(children));
             foreach (Node child in children)
                 Attach(child);
         }
 
         public void Attach(Node node)
         {
-            node .Parent = this;
+            if (node == null) throw new ArgumentNullException(nameof(node));
+            if (node.Parent != null) throw new InvalidOperationException("Node already belongs to a parent.");
+            for (Node ancestor = this; ancestor != null; ancestor = ancestor.Parent)
+                if (ancestor == node) throw new InvalidOperationException("Cannot attach an ancestor.");
+            node.Parent = this;
             children.Add(node);
         }
 
@@ -44,41 +50,17 @@ namespace NDRBT
 
         public object GetData(string key)
         {
-            object value = null;
-
-            if (dataContext.TryGetValue(key, out value))
-                return value;
-
-            Node node = Parent;
-
-            while (node != null)
-            {
-                value = node.GetData(key);
-                if(value != null)
+            for (Node node = this; node != null; node = node.Parent)
+                if (node.dataContext.TryGetValue(key, out object value))
                     return value;
-
-                node = node.Parent;
-            }
-
             return null;
         }
 
         public bool ClearData(string key)
         {
-            if (dataContext.ContainsKey(key))
-                return true;
-
-            Node node = Parent;
-
-            while (node != null)
-            {
-                bool cleared = node.ClearData(key);
-                if (cleared)
+            for (Node node = this; node != null; node = node.Parent)
+                if (node.dataContext.Remove(key))
                     return true;
-
-                node = node.Parent;
-            }
-
             return false;
         }
     }

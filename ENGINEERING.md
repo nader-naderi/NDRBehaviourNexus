@@ -1,0 +1,3 @@
+# Portfolio hardening
+Isolated from historical main. Node children are initialized before attachment; null or already-parented nodes and ancestor cycles are rejected. Blackboard lookup and removal visit each ancestor once (O(depth)); null is a stored value that shadows parents. Existing sequence/selector evaluation policy remains unchanged. 
+Run `dotnet run --project tests/PortableTreeTests.csproj -c Release`. Tests compile the actual generic C# runtime classes; they do not compile or exercise Unity editor assets, scenes or gameplay. Unity 2020.3.47f1 editor verification remains outstanding.
